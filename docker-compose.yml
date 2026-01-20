@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: video_game_sales
+    environment:
+      MYSQL_ROOT_PASSWORD: root             # Preencher com as credenciais reais
+      MYSQL_DATABASE: video_game_sales      # Preencher com as credenciais reais
+      MYSQL_USER: gamer                     # Preencher com as credenciais reais
+      MYSQL_PASSWORD: password              # Preencher com as credenciais reais
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql         
+      - ./data:/data
+
+volumes:
+  db_data:    
